@@ -1,0 +1,30 @@
+<p-card [styleClass]="candidate.includes(user.email)?'cipa-choose-styled cipa-candidate-card':'cipa-candidate-card'">
+
+
+    <p>
+        {{user.name.first}}
+    </p>
+    <img [src]="user.picture.medium" alt="imagens de usuário" class="picture-candidate-cipa">
+    <ng-template #footer>
+        <div class="actions-candidate">
+            <div class="">
+                <p-radiobutton name="candidates" [value]="user.email" [(ngModel)]="candidate" [inputId]="user.email" (ngModelChange)="onChooseCandidate($event)" />
+                <label [for]="user.email" class="ml-2"></label>
+            </div>
+        </div>
+    </ng-template>
+   
+<p-dialog [(visible)]="visible" [modal]="true" [style]="{ width: '25rem' }">
+    <ng-template #header>
+      <p class="vote-in">Deseja <span>Votar</span> em {{user.name.first}} ?</p>
+    </ng-template>
+    
+    
+    <ng-template #footer>
+        <p-button label="Cancel" [text]="true" severity="secondary" (click)="cancelVote()" />
+        <p-button label="Save" [outlined]="true" severity="secondary" (click)="visible = false" />
+    </ng-template>
+
+</p-dialog>
+
+</p-card>

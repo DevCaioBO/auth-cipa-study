@@ -1,0 +1,7 @@
+
+<div class="home-page-layout">
+<app-cipa-menu [(showCandidates)]="showCandidates"></app-cipa-menu>
+@if(showCandidates){
+    <app-display-candidates></app-display-candidates>
+}
+</div>

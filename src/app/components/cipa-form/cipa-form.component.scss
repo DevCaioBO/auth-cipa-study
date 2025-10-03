@@ -1,0 +1,71 @@
+:host ::ng-deep .card-auth-container .p-card {
+    width: 35%;
+
+    margin: 5% auto;
+    overflow: hidden;
+
+    .card-auth-image {
+        width: 100%;
+        max-height: 150px;
+        object-fit: contain;
+         padding-top: 20px;
+    }
+
+    .cipa-container-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .cipa-container-fields div {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    .cipa-container-fields .p-errors {
+        color: red;
+        
+    }
+
+    .cipa-auth-button {
+        margin-top: 4px;
+        padding: 8px;
+        width: 100%;
+        color: #fff;
+    }
+
+      .cipa-auth-button .p-button {
+       
+        width: 100%;
+        color: #fff;
+    }
+     .cipa-auth-button-action .p-button:nth-child(1) {
+       
+        width: 100%;
+        color: #fff;
+        background-color: red;
+    }
+
+     .cipa-auth-button .p-button:disabled {
+       
+        cursor: not-allowed !important;
+    }
+
+    .cipa-auth-error {
+        color: rgb(241, 121, 121);
+        font-size: 12px
+    }
+}
+
+@media (max-width: 768px) {
+ :host ::ng-deep .card-auth-container .p-card {
+    width: 50%;
+ }
+}
+
+@media (max-width: 478px) {
+ :host ::ng-deep .card-auth-container .p-card {
+    width: 90%;
+ }
+}

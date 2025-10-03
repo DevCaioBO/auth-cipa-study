@@ -1,0 +1,13 @@
+
+<div class="display-candidates-container-full">
+      <p class="timer">{{formatterOfTime(expiresIn)}}</p>
+<div class="display-candidates-container">
+  
+    @for(user of users; track user.email){
+            <app-candidate-card [user]="user" [(candidate)]="candidate" ></app-candidate-card>
+    }
+
+
+</div>
+</div>
+

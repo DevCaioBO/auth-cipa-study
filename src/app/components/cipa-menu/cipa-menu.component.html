@@ -1,0 +1,28 @@
+
+@if(isMobile){
+<p-drawer  [(visible)]="visible" styleClass="menu-mobile-view">
+  <ng-template #headless>
+    <div class="logo-tivit">
+      <img [src]="tivitTinyLogo" alt="logo TIVIT" >
+      <p-button icon="pi pi-times" (click)="visible = false" severity="danger"  variant="text"></p-button>
+    </div>
+    <p-panelMenu [model]="items"></p-panelMenu>
+  </ng-template>
+</p-drawer>
+ <p-button icon="pi pi-bars" (click)="visible = true" severity="danger"  variant="text"></p-button>
+}@else{
+ <p-menu [model]="items"  styleClass="cipa-menu">
+    <ng-template #start>
+        <span class="logo-tivit-container">
+
+           <img [src]="tivitLogo" alt="logo da TIVIT" >
+          
+        </span>
+    </ng-template>
+    
+</p-menu>
+}
+
+
+
+

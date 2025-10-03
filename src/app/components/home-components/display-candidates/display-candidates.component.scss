@@ -1,0 +1,32 @@
+
+.display-candidates-container-full{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+     max-height: 100vh;
+    overflow: auto;
+        .timer{
+        color: #000;
+        margin: 0 auto;
+    }
+}
+.display-candidates-container{
+    display: flex;
+
+    align-items: center;
+     
+     flex-wrap: wrap;
+    
+   
+    gap: 8px;
+   
+ 
+    padding: 4px;
+    min-width: 100%;
+
+}
+
+
+
+    
+

@@ -1,0 +1,40 @@
+<p-card class="card-auth-container">
+    <ng-template #header>
+        <img [src]="hollowImage" alt="js-logo" class="card-auth-image" height="200">
+    </ng-template>
+    <ng-template #title>{{action}} na cipa</ng-template>
+
+
+    <form *ngIf="authGroup as form" [formGroup]="authGroup" (ngSubmit)="onSubmit()">
+        <div class="cipa-container-fields">
+            @if(action === "registrar"){
+            <div>
+
+                <label for="name">Seu Nome:</label>
+                <input pInputText id="name" name="name" class="w-full" placeholder="Insira seu nome Completo"
+                    formControlName="userName" autocomplete="off" />
+            </div>
+        }
+            <div>
+                <label for="email">Seu Email:</label>
+                <input pInputText id="email" name="email" class="w-full" placeholder="insira seu email"
+                    formControlName="userEmail" autocomplete="off" />
+            </div>
+            <div>
+                <label for="password">Sua Senha:</label>
+                <input pInputText type="password" id="password" name="password" class="w-full" placeholder="Insira uma senha forte"
+                    formControlName="userPassword" autocomplete="off" />
+
+                <p *ngIf="getPasswordError()" class="cipa-auth-error">
+                    {{ getPasswordError() }}
+                </p>
+
+                <p-button type="submit"  [disabled]="authGroup.invalid"    severity="danger"  [label]="action" class="cipa-auth-button cipa-auth-button-action"/>
+                <a class="cipa-auth-button" [routerLink]="action==='registrar'?'login':''"><p-button type="button"    severity="secondary"    [label]="'Ir '+ (action==='registrar'?'logar':'registrar') " /></a>
+            </div>
+
+        </div>
+
+
+    </form>
+</p-card>
